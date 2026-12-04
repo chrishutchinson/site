@@ -2,9 +2,8 @@ import { useRouter } from "next/dist/client/router";
 import Head from "next/head";
 import NextLink from "next/link";
 import { PropsWithChildren } from "react";
-import { Box, Flex, Heading, Link, SxProp, Text } from "theme-ui";
+import { Box, Flex, Link } from "theme-ui";
 import { externalLinks } from "../data/links";
-import { Container } from "./Container";
 
 const metadata = {
   url: (path = "/") => `https://www.chrishutchinson.me${path}`,
@@ -16,27 +15,40 @@ const metadata = {
   image: () => "/share-image.png",
 };
 
-const getActiveLinkStyles = (pathname: string, href: string): SxProp => {
-  return {
-    sx: {
-      textDecorationThickness: pathname === href ? "3px" : undefined,
-      textDecorationSkipInk: "none",
-    },
-  };
-};
+const nav = [
+  { href: "/about", label: "About" },
+  { href: "/journal", label: "Writing" },
+  { href: "/photography", label: "Photography" },
+];
+
+const footerLinks = [
+  { href: "/pal", label: "Pal" },
+  { href: externalLinks.github, label: "GitHub" },
+  { href: externalLinks.linkedin, label: "LinkedIn" },
+  { href: externalLinks.substack, label: "Substack" },
+  { href: "/api/feed.xml", label: "RSS" },
+];
+
+const isActive = (pathname: string, href: string) =>
+  pathname === href || (href === "/journal" && pathname.startsWith("/journal"));
 
 export const Page: React.FC<
   PropsWithChildren<{
     title?: string;
     description?: string;
+    /** The home page introduces itself, so it hides the header. */
+    bare?: boolean;
   }>
-> = ({ title, description, children }) => {
+> = ({ title, description, bare = false, children }) => {
   const router = useRouter();
 
   return (
     <>
       <Head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
         <title>{metadata.title(title)}</title>
         <meta name="description" content={metadata.description(description)} />
         <meta property="og:url" content={metadata.url(router.asPath)} />
@@ -71,141 +83,100 @@ export const Page: React.FC<
         />
       </Head>
 
-      <Box
+      <Flex
         sx={{
-          mt: [2, 4],
-          mx: [2, 4, 4, "auto"],
-          border: "1px dotted #333",
-          maxWidth: 768,
+          minHeight: "100vh",
+          flexDirection: "column",
+          pl: "max(20px, env(safe-area-inset-left, 0px))",
+          pr: "max(20px, env(safe-area-inset-right, 0px))",
         }}
-        as="header"
       >
-        <Container
-          sx={{
-            backgroundColor: "buff",
-          }}
-        >
+        {!bare && (
           <Flex
+            as="header"
             sx={{
-              flexDirection: "column",
+              width: "100%",
+              maxWidth: "column",
+              mx: "auto",
+              pt: [24, 32],
+              justifyContent: "space-between",
+              alignItems: "baseline",
+              flexWrap: "wrap",
               gap: 2,
-              py: 3,
             }}
           >
             <NextLink href="/" passHref legacyBehavior>
-              <Link variant="navLink">
-                <Heading
-                  as="h1"
-                  sx={{
-                    fontSize: [4, 5],
-                  }}
-                >
-                  chrishutchinson.me
-                </Heading>
+              <Link
+                variant="plain"
+                sx={{ fontWeight: "heading", letterSpacing: "-0.02em" }}
+              >
+                Chris Hutchinson
               </Link>
             </NextLink>
-
-            <Flex
-              sx={{
-                flexDirection: "row",
-                gap: "2",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-              }}
-              as="nav"
-            >
-              <Flex
-                sx={{
-                  flexDirection: "row",
-                  gap: "2",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                }}
-              >
-                <NextLink href="/about" passHref legacyBehavior>
-                  <Link {...getActiveLinkStyles(router.pathname, "/about")}>
-                    about
-                  </Link>
-                </NextLink>
-                <NextLink href="/photography" passHref legacyBehavior>
+            <Flex as="nav" sx={{ gap: [3, 20], fontSize: 2 }}>
+              {nav.map(({ href, label }) => (
+                <NextLink key={href} href={href} passHref legacyBehavior>
                   <Link
-                    {...getActiveLinkStyles(router.pathname, "/photography")}
+                    variant="nav"
+                    aria-current={
+                      isActive(router.pathname, href) ? "page" : undefined
+                    }
+                    sx={{
+                      '&[aria-current="page"]': { color: "text" },
+                    }}
                   >
-                    photography
+                    {label}
                   </Link>
                 </NextLink>
-              </Flex>
-              <Flex
-                sx={{
-                  flexDirection: "row",
-                  gap: "2",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                }}
-              >
-                <NextLink href="/api/feed.xml" passHref legacyBehavior>
-                  <Link>rss</Link>
-                </NextLink>
-                <NextLink href={externalLinks.github} passHref legacyBehavior>
-                  <Link>github</Link>
-                </NextLink>
-                <NextLink href={externalLinks.linkedin} passHref legacyBehavior>
-                  <Link>linkedin</Link>
-                </NextLink>
-                <NextLink href={externalLinks.twitter} passHref legacyBehavior>
-                  <Link>X</Link>
-                </NextLink>
-                <NextLink href={externalLinks.substack} passHref legacyBehavior>
-                  <Link>substack</Link>
-                </NextLink>
-              </Flex>
+              ))}
             </Flex>
           </Flex>
-        </Container>
-      </Box>
+        )}
 
-      <Box
-        sx={{
-          mx: [2, 4, 4, "auto"],
-          borderLeft: "1px dotted #333",
-          borderRight: "1px dotted #333",
-          maxWidth: 768,
-        }}
-        role="main"
-      >
         <Box
+          as="main"
           sx={{
-            backgroundColor: "buff",
+            flex: 1,
+            width: "100%",
+            maxWidth: "column",
+            mx: "auto",
+            pt: bare ? [32, 48] : [32, 40],
           }}
         >
           {children}
         </Box>
-      </Box>
 
-      <Box
-        sx={{
-          mb: [2, 4],
-          mx: [2, 4, 4, "auto"],
-          border: "1px dotted #333",
-          borderTop: "none",
-          maxWidth: 768,
-        }}
-        as="footer"
-      >
         <Flex
+          as="footer"
           sx={{
-            pt: 4,
-            pb: 3,
-            justifyContent: "flex-start",
-            backgroundColor: "buff",
+            width: "100%",
+            maxWidth: "column",
+            mx: "auto",
+            mt: [64, 96],
+            pb: 24,
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 2,
+            fontSize: 0,
+            color: "muted",
           }}
         >
-          <Container>
-            <Text>{new Date().getFullYear()} – Chris Hutchinson</Text>
-          </Container>
+          <Flex
+            as="nav"
+            aria-label="Elsewhere"
+            sx={{ gap: 3, flexWrap: "wrap", justifyContent: "center" }}
+          >
+            {(bare ? [...nav, ...footerLinks] : footerLinks).map(
+              ({ href, label }) => (
+                <NextLink key={href} href={href} passHref legacyBehavior>
+                  <Link variant="nav">{label}</Link>
+                </NextLink>
+              ),
+            )}
+          </Flex>
+          <Box>Chris Hutchinson, Edinburgh. {new Date().getFullYear()}</Box>
         </Flex>
-      </Box>
+      </Flex>
     </>
   );
 };

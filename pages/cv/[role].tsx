@@ -1,8 +1,9 @@
 import { GetStaticPaths, GetStaticProps } from "next";
 import Error from "next/error";
-import { Flex, Heading, Link, Text } from "theme-ui";
-import { Container } from "../../components/Container";
+import NextLink from "next/link";
+import { Link, Text } from "theme-ui";
 import { Page } from "../../components/Page";
+import { PageTitle } from "../../components/PageTitle";
 import { externalLinks } from "../../data/links";
 
 export default function RolePage({ roleId }: { roleId: string | null }) {
@@ -13,31 +14,20 @@ export default function RolePage({ roleId }: { roleId: string | null }) {
   }
 
   return (
-    <Page>
-      <Container
-        sx={{
-          py: 3,
-        }}
-      >
-        <Flex
-          sx={{
-            flexDirection: "column",
-            gap: 3,
-          }}
-        >
-          <Heading
-            as="h1"
-            sx={{
-              fontSize: [2, 3],
-            }}
-          >
-            {role.roleTitle} at {role.companyName}
-          </Heading>
-          <Text variant="label">{role.dates}</Text>
-
-          <Text variant="article">{role.summary}</Text>
-        </Flex>
-      </Container>
+    <Page title={role.companyName}>
+      <PageTitle
+        eyebrow={role.dates}
+        title={role.companyName}
+        intro={role.roleTitle}
+      />
+      <Text as="p" variant="article" sx={{ mt: 32 }}>
+        {role.summary}
+      </Text>
+      <Text as="p" sx={{ mt: 40, fontSize: 2 }}>
+        <NextLink href="/about" passHref legacyBehavior>
+          <Link variant="nav">← More about me</Link>
+        </NextLink>
+      </Text>
     </Page>
   );
 }

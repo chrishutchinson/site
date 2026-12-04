@@ -10,9 +10,18 @@ export default class extends Document {
 
   render() {
     return (
-      <Html lang="en">
+      <Html lang="en-GB">
         <Head>
-          <link rel="preconnect" href="https://fonts.gstatic.com" />
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link
+            rel="preconnect"
+            href="https://fonts.gstatic.com"
+            crossOrigin="anonymous"
+          />
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
+          />
           <link
             rel="apple-touch-icon"
             sizes="180x180"
@@ -33,12 +42,12 @@ export default class extends Document {
           <link rel="manifest" href="/site.webmanifest" />
           <meta
             name="theme-color"
-            content="#FFF"
+            content="#ffffff"
             media="(prefers-color-scheme: light)"
           />
           <meta
             name="theme-color"
-            content="#222222"
+            content="#0f0f10"
             media="(prefers-color-scheme: dark)"
           />
           <style

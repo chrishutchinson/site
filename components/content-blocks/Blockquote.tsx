@@ -11,8 +11,7 @@ export const Blockquote: React.FC<{ slice: PrismicSlice<"blockquote"> }> = ({
     <Box
       sx={{
         width: "100%",
-        maxWidth: 800,
-        marginBottom: 3,
+        my: "1.5em",
       }}
     >
       <Text as="blockquote" variant="blockquote">

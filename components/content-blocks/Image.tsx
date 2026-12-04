@@ -17,13 +17,17 @@ export const Image: React.FC<{
 
   return (
     <Box
+      as="figure"
       sx={{
-        maxWidth: MAX_PHYSICAL_IMAGE_WIDTH,
+        m: 0,
       }}
     >
       <ImageElement
         sx={{
           display: "block",
+          width: "100%",
+          height: "auto",
+          borderRadius: 16,
           marginBottom: 2,
         }}
         width={dimensions.width}
@@ -33,17 +37,11 @@ export const Image: React.FC<{
         loading="lazy"
         alt={alt}
       />
-      <Box
-        sx={{
-          borderLeft: "2px solid",
-          borderColor: "text",
-          paddingLeft: 2,
-        }}
-      >
-        <Text as="cite" variant="body">
+      {alt && (
+        <Text as="p" sx={{ fontSize: 1, color: "muted", fontStyle: "normal" }}>
           {alt}
         </Text>
-      </Box>
+      )}
     </Box>
   );
 };

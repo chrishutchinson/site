@@ -2,7 +2,7 @@ import { format } from "date-fns";
 import { GetStaticPaths, GetStaticProps } from "next";
 import Error from "next/error";
 import Head from "next/head";
-import { Box, Flex, Heading, Text } from "theme-ui";
+import { Box, Text } from "theme-ui";
 
 import { useRouter } from "next/router";
 import {
@@ -11,9 +11,9 @@ import {
   Post,
   Weeknote,
 } from "../../../api/prismic";
-import { Container } from "../../../components/Container";
 import { Content } from "../../../components/Content";
 import { Page } from "../../../components/Page";
+import { PageTitle } from "../../../components/PageTitle";
 
 const Entry: React.FC<
   | {
@@ -30,15 +30,9 @@ const Entry: React.FC<
   if (isFallback) {
     return (
       <Page title="Loading">
-        <Box
-          sx={{
-            paddingBottom: 5,
-          }}
-        >
-          <Container>
-            <Heading as="h1">Loading...</Heading>
-          </Container>
-        </Box>
+        <Text as="p" sx={{ color: "muted" }}>
+          Loading…
+        </Text>
       </Page>
     );
   }
@@ -82,57 +76,19 @@ const Entry: React.FC<
         title={type === "post" ? document.headline : document.subheading}
         description={type === "post" ? document.subheading : document.headline}
       >
-        <Container
-          sx={{
-            py: 3,
-          }}
-        >
-          <Flex
-            sx={{
-              flexDirection: ["column", "row"],
-              alignItems: "flex-start",
-            }}
-          >
-            <Box
-              sx={{
-                width: "100%",
-              }}
-            >
-              <Box
-                sx={{
-                  maxWidth: 800,
-                }}
-              >
-                <Text as="time" variant="label" title={document.publishedAt}>
-                  {format(new Date(document.publishedAt), "MMMM do, yyyy")}
-                </Text>
-                <Heading
-                  as="h1"
-                  sx={{
-                    fontSize: [4, 5],
-                    marginBottom: 4,
-                  }}
-                >
-                  {type === "post" ? document.headline : document.subheading}
-                </Heading>
+        <PageTitle
+          eyebrow={
+            <time dateTime={document.publishedAt}>
+              {format(new Date(document.publishedAt), "d MMMM yyyy")}
+            </time>
+          }
+          title={type === "post" ? document.headline : document.subheading}
+          intro={type === "post" ? document.subheading : undefined}
+        />
 
-                {type === "post" && document.subheading && (
-                  <Heading
-                    as="h2"
-                    sx={{
-                      fontSize: [3, 4],
-                      marginBottom: 4,
-                    }}
-                  >
-                    {document.subheading}
-                  </Heading>
-                )}
-              </Box>
-
-              <Content body={document.body} />
-            </Box>
-          </Flex>
-        </Container>
+        <Box as="article" sx={{ mt: 40 }}>
+          <Content body={document.body} />
+        </Box>
       </Page>
     </>
   );

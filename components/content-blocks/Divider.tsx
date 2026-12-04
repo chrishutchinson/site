@@ -1,24 +1,17 @@
-import { Box, Divider as ThemeUiDivider } from "theme-ui";
+import { Box } from "theme-ui";
 
 export const Divider = () => {
   return (
     <Box
+      as="hr"
       sx={{
-        width: "100%",
-        maxWidth: 800,
+        border: 0,
+        height: "1px",
+        bg: "line",
+        width: 64,
+        mx: "auto",
+        my: 40,
       }}
-    >
-      <Box
-        sx={{
-          width: "100%",
-          maxWidth: ["80%", 400],
-          margin: "auto",
-          marginTop: 3,
-          marginBottom: 3,
-        }}
-      >
-        <ThemeUiDivider />
-      </Box>
-    </Box>
+    />
   );
 };
