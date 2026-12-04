@@ -1,8 +1,8 @@
 import { Theme } from "theme-ui";
 
-// The design language of /pal, applied to the whole site: a white page, one
-// narrow centred column, Instrument Sans, quiet grey for secondary text,
-// cobalt for focus, and a terracotta pill for the one thing to do next.
+// The layout of the /pal page applied to the whole site: a white page, one
+// narrow centred column, Instrument Sans, quiet grey for secondary text, and
+// a pill for the one thing to do next, in the site's own green.
 
 const sans = `"Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`;
 const mono = `ui-monospace, SFMono-Regular, Menlo, monospace`;
@@ -18,9 +18,9 @@ const theme: Theme = {
     muted: "#5d6177",
     line: "#e2e4ed",
     surface: "#f1f2f7",
-    primary: "#22398a",
-    accent: "#22398a",
-    cta: "#b3412c",
+    primary: "#437551",
+    accent: "#437551",
+    cta: "#437551",
     ctaText: "#ffffff",
     // Older names some components still use.
     buff: "#ffffff",
@@ -33,10 +33,10 @@ const theme: Theme = {
         muted: "#a1a1a6",
         line: "#2a2a2c",
         surface: "#1c1c1e",
-        primary: "#8fa6e8",
-        accent: "#8fa6e8",
-        cta: "#d4583e",
-        ctaText: "#ffffff",
+        primary: "#5DA271",
+        accent: "#5DA271",
+        cta: "#5DA271",
+        ctaText: "#0f0f10",
         buff: "#0f0f10",
         subtle: "#a1a1a6",
         gray: "#a1a1a6",
