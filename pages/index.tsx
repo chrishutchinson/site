@@ -19,7 +19,6 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
       <Heading
         as="h1"
         sx={{
-          textAlign: "center",
           fontSize: [7, 8],
           letterSpacing: "-0.04em",
           lineHeight: 1,
@@ -31,7 +30,6 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
         as="p"
         sx={{
           mt: "14px",
-          textAlign: "center",
           fontSize: 4,
           color: "muted",
           textWrap: "balance",
@@ -44,14 +42,14 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
         sx={{
           position: "relative",
           mt: 32,
-          mx: "auto",
-          width: "min(360px, 92%)",
+          width: "min(360px, 100%)",
           aspectRatio: "4 / 5",
-          borderRadius: 24,
+          // Rounded at the top only; the bottom fades out, so it has no edge to round.
+          borderRadius: "24px 24px 0 0",
           overflow: "hidden",
-          maskImage: "linear-gradient(to bottom, #000 72%, transparent 100%)",
+          maskImage: "linear-gradient(to bottom, #000 55%, transparent 96%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, #000 72%, transparent 100%)",
+            "linear-gradient(to bottom, #000 55%, transparent 96%)",
         }}
       >
         <Image
