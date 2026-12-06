@@ -78,38 +78,46 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
             <NextLink href="/cv/hutora" passHref legacyBehavior>
               <Link>Hutora</Link>
             </NextLink>
-            , an HR tech start-up, doing the founding engineer work. I built the
-            product, deployed it alongside customers, and sat in on sales calls.
-            We ran out of runway in 2026.
+            , an HR tech start-up. I led customer development and built the
+            product, so most weeks took in sales calls, product decisions and a
+            fair bit of code.
           </Text>
-          <Text as="p">
-            <strong>Lately</strong> I've been building{" "}
-            <Link href="/pal">Pal</Link>, a home for the apps I make with AI,
-            and more than a dozen apps to go in it, from an e-reader to Spanish
-            worksheets that an agent marks.
-          </Text>
-        </Box>
-        <Box>
           <Text as="p">
             <strong>Before that</strong> I was head of technology at{" "}
             <NextLink href="/cv/learnerbly" passHref legacyBehavior>
               <Link>Learnerbly</Link>
             </NextLink>
-            , technical lead on Hackney Council's social care system at{" "}
+            , looking after testing, infrastructure, security and the data
+            platform, and technical lead on Hackney Council's social care system
+            at{" "}
             <NextLink href="/cv/made-tech" passHref legacyBehavior>
               <Link>Made Tech</Link>
             </NextLink>
-            , and spent six years at{" "}
-            <NextLink href="/cv/the-times" passHref legacyBehavior>
-              <Link>The Times</Link>
-            </NextLink>
-            , building interactive stories in the newsroom, then leading the web
-            and mobile apps and launching Times Radio.
+            .
+          </Text>
+        </Box>
+        <Box>
+          <Text as="p">
+            <strong>
+              At{" "}
+              <NextLink href="/cv/the-times" passHref legacyBehavior>
+                <Link>The Times</Link>
+              </NextLink>
+            </strong>{" "}
+            I started in the newsroom, building interactive and data-led stories
+            to deadline, and finished as principal engineer, leading the web and
+            mobile apps and the launch of Times Radio.
           </Text>
           <Text as="p">
-            <strong>For fun</strong> I built a{" "}
+            <strong>Outside work</strong> I'm building{" "}
+            <Link href="/pal">Pal</Link> and the apps that live in it. I've also
+            made a{" "}
             <Link href={externalLinks.raspberryPiTrainDepartureScreenArticle}>
-              tiny UK train departure board
+              tiny train departure board
+            </Link>{" "}
+            and{" "}
+            <Link href={externalLinks.christmasTreePainterLightsRepo}>
+              an app for painting Christmas tree lights
             </Link>
             , and I shoot{" "}
             <NextLink href="/photography" passHref legacyBehavior>

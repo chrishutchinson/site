@@ -89,10 +89,9 @@ const roles = [
     dates: "2025 to 2026",
     summary: (
       <>
-        Hutora was an early-stage HR tech start-up. As CTO I did the founding
-        engineer work: I built the product, deployed it alongside customers, sat
-        in on sales calls, and decided with the team what we built next. We ran
-        out of runway in 2026.
+        Hutora was an early-stage HR tech start-up. As CTO I led customer
+        development and built the product, so most weeks took in sales calls,
+        product decisions and a fair bit of code.
       </>
     ),
   },

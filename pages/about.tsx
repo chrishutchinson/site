@@ -44,9 +44,8 @@ export default function AboutPage() {
           <NextLink href="/cv/hutora" passHref legacyBehavior>
             <Link>Hutora</Link>
           </NextLink>
-          , an HR tech start-up, where I wrote the first code and spent as much
-          time with customers as with the codebase. We ran out of runway in
-          2026.
+          , an HR tech start-up, where I led customer development and built the
+          product.
         </Text>
 
         <Text variant="article">
