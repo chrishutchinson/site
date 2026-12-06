@@ -46,7 +46,7 @@ export default function AboutPage() {
           </NextLink>
           , an HR tech start-up, where I wrote the first code and spent as much
           time with customers as with the codebase. We ran out of runway in
-          2026, and I'm now looking for what's next.
+          2026.
         </Text>
 
         <Text variant="article">

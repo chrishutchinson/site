@@ -62,23 +62,9 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
         />
       </Box>
 
-      <Heading
-        as="h2"
-        sx={{
-          mt: 40,
-          fontSize: "15.5px",
-          lineHeight: 1.4,
-          fontWeight: "semibold",
-          letterSpacing: "-0.005em",
-          textWrap: "balance",
-        }}
-      >
-        I'm looking for a hands-on role in 2027, building and shipping product.
-      </Heading>
-
       <Box
         sx={{
-          mt: 12,
+          mt: 40,
           display: "grid",
           gridTemplateColumns: ["minmax(0, 1fr)", "repeat(2, minmax(0, 1fr))"],
           gap: ["10px", "0 32px"],
@@ -148,11 +134,6 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
           GitHub
         </Link>
       </Flex>
-      <Text as="p" sx={{ mt: 18, fontSize: 1, color: "muted" }}>
-        Ideally somewhere pushing at the edges, with engaged customers and
-        leadership I can learn from. I'm happy to manage people, as long as I'm
-        still building.
-      </Text>
 
       <Box as="section" sx={{ mt: [56, 72] }}>
         <Flex
