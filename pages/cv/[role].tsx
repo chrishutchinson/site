@@ -89,12 +89,11 @@ const roles = [
     dates: "2025 to 2026",
     summary: (
       <>
-        Hutora was an early-stage HR tech start-up. As CTO I wrote the first
-        code and built the product, and spent as much time with customers as
-        with the codebase: running discovery, selling, deploying alongside
-        clients, and deciding what we built next. We ran out of runway in 2026.
-        If you're building something early and want someone who has done that
-        whole loop, email me at{" "}
+        Hutora was an early-stage HR tech start-up. As CTO I did the founding
+        engineer work: I built the product, deployed it alongside customers, sat
+        in on sales calls, and decided with the team what we built next. We ran
+        out of runway in 2026. I'm now looking for a hands-on role building and
+        shipping product; email me at{" "}
         <Link href="mailto:hello@chrishutchinson.me">
           hello@chrishutchinson.me
         </Link>

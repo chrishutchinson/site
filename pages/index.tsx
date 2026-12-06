@@ -35,7 +35,7 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
           textWrap: "balance",
         }}
       >
-        Engineer and start-up CTO, based in Edinburgh.
+        Engineer in Edinburgh.
       </Text>
 
       <Box
@@ -73,7 +73,7 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
           textWrap: "balance",
         }}
       >
-        I work out what's worth building, then build it properly, and quickly.
+        I'm looking for a hands-on role in 2027, building and shipping product.
       </Heading>
 
       <Box
@@ -88,34 +88,28 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
       >
         <Box>
           <Text as="p">
-            <strong>Until recently</strong> I was CTO at{" "}
+            <strong>Most recently</strong> I was CTO at{" "}
             <NextLink href="/cv/hutora" passHref legacyBehavior>
               <Link>Hutora</Link>
             </NextLink>
-            , an HR tech start-up. I wrote the first code, then spent as much
-            time with customers as with the codebase: on discovery calls, in
-            sales meetings, deploying alongside them, and deciding what we'd
-            build next.
+            , an HR tech start-up, doing the founding engineer work. I built the
+            product, deployed it alongside customers, and sat in on sales calls.
+            We ran out of runway in 2026.
           </Text>
           <Text as="p">
-            Hutora ran out of runway in 2026. I'd do it again. I got good at
-            making calls with half the information, and at hearing what a
-            customer needs underneath what they ask for.
+            <strong>Lately</strong> I've been building{" "}
+            <Link href="/pal">Pal</Link>, a home for the apps I make with AI,
+            and more than a dozen apps to go in it, from an e-reader to Spanish
+            worksheets that an agent marks.
           </Text>
         </Box>
         <Box>
           <Text as="p">
-            <strong>How I work now:</strong> agents write a lot of my code. That
-            leaves my time for judgement: what's worth building, whether it's
-            any good, and the parts that have to be right first time, like
-            architecture and security.
-          </Text>
-          <Text as="p">
-            <strong>Before Hutora</strong> I was head of technology at{" "}
+            <strong>Before that</strong> I was head of technology at{" "}
             <NextLink href="/cv/learnerbly" passHref legacyBehavior>
               <Link>Learnerbly</Link>
             </NextLink>
-            , led the Hackney Council work at{" "}
+            , technical lead on Hackney Council's social care system at{" "}
             <NextLink href="/cv/made-tech" passHref legacyBehavior>
               <Link>Made Tech</Link>
             </NextLink>
@@ -123,12 +117,15 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
             <NextLink href="/cv/the-times" passHref legacyBehavior>
               <Link>The Times</Link>
             </NextLink>
-            , from newsroom graphics to launching Times Radio.
+            , building interactive stories in the newsroom, then leading the web
+            and mobile apps and launching Times Radio.
           </Text>
           <Text as="p">
-            <strong>On the side</strong> I'm building{" "}
-            <Link href="/pal">Pal</Link>, a home for the apps I make with AI,
-            and I shoot{" "}
+            <strong>For fun</strong> I built a{" "}
+            <Link href={externalLinks.raspberryPiTrainDepartureScreenArticle}>
+              tiny UK train departure board
+            </Link>
+            , and I shoot{" "}
             <NextLink href="/photography" passHref legacyBehavior>
               <Link>street photography</Link>
             </NextLink>{" "}
@@ -152,8 +149,9 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
         </Link>
       </Flex>
       <Text as="p" sx={{ mt: 18, fontSize: 1, color: "muted" }}>
-        I'm looking for what's next in 2027. If you're building something early,
-        I'd like to hear about it.
+        Ideally somewhere pushing at the edges, with engaged customers and
+        leadership I can learn from. I'm happy to manage people, as long as I'm
+        still building.
       </Text>
 
       <Box as="section" sx={{ mt: [56, 72] }}>
