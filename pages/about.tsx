@@ -40,12 +40,13 @@ export default function AboutPage() {
           <NextLink href="/cv/the-times" passHref legacyBehavior>
             <Link>media</Link>
           </NextLink>
-          . I'm currently working on a stealth start up (
-          <NextLink href="/cv/mystery-stealth-start-up" passHref legacyBehavior>
-            <Link>work with me!</Link>
+          . Most recently I was CTO at{" "}
+          <NextLink href="/cv/hutora" passHref legacyBehavior>
+            <Link>Hutora</Link>
           </NextLink>
-          ), where I spend most of my time listening to customers, building
-          products, and thinking about how to build things better.
+          , an HR tech start-up, where I wrote the first code and spent as much
+          time with customers as with the codebase. We ran out of runway in
+          2026, and I'm now looking for what's next.
         </Text>
 
         <Text variant="article">

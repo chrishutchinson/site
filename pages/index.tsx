@@ -35,7 +35,7 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
           textWrap: "balance",
         }}
       >
-        An engineer and maker in Edinburgh.
+        Engineer and start-up CTO, based in Edinburgh.
       </Text>
 
       <Box
@@ -73,7 +73,7 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
           textWrap: "balance",
         }}
       >
-        I make computers do things: some useful, some just for fun.
+        I work out what's worth building, then build it properly, and quickly.
       </Heading>
 
       <Box
@@ -88,23 +88,34 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
       >
         <Box>
           <Text as="p">
-            <strong>Right now</strong>, I do the tech stuff at an early-stage
-            start up in the HR space, mostly listening to customers and building
-            product.{" "}
-            <NextLink
-              href="/cv/mystery-stealth-start-up"
-              passHref
-              legacyBehavior
-            >
-              <Link>We're hiring.</Link>
+            <strong>Until recently</strong> I was CTO at{" "}
+            <NextLink href="/cv/hutora" passHref legacyBehavior>
+              <Link>Hutora</Link>
             </NextLink>
+            , an HR tech start-up. I wrote the first code, then spent as much
+            time with customers as with the codebase: on discovery calls, in
+            sales meetings, deploying alongside them, and deciding what we'd
+            build next.
           </Text>
           <Text as="p">
-            Before that I led technology at{" "}
+            Hutora ran out of runway in 2026. I'd do it again. I got good at
+            making calls with half the information, and at hearing what a
+            customer needs underneath what they ask for.
+          </Text>
+        </Box>
+        <Box>
+          <Text as="p">
+            <strong>How I work now:</strong> agents write a lot of my code. That
+            leaves my time for judgement: what's worth building, whether it's
+            any good, and the parts that have to be right first time, like
+            architecture and security.
+          </Text>
+          <Text as="p">
+            <strong>Before Hutora</strong> I was head of technology at{" "}
             <NextLink href="/cv/learnerbly" passHref legacyBehavior>
               <Link>Learnerbly</Link>
             </NextLink>
-            , worked with local government at{" "}
+            , led the Hackney Council work at{" "}
             <NextLink href="/cv/made-tech" passHref legacyBehavior>
               <Link>Made Tech</Link>
             </NextLink>
@@ -112,25 +123,16 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
             <NextLink href="/cv/the-times" passHref legacyBehavior>
               <Link>The Times</Link>
             </NextLink>
-            .
+            , from newsroom graphics to launching Times Radio.
           </Text>
-        </Box>
-        <Box>
           <Text as="p">
-            <strong>On the side</strong>, I'm building{" "}
+            <strong>On the side</strong> I'm building{" "}
             <Link href="/pal">Pal</Link>, a home for the apps I make with AI,
-            and a household droid. Before that, a{" "}
-            <Link href={externalLinks.raspberryPiTrainDepartureScreenArticle}>
-              tiny train departure board
-            </Link>
-            .
-          </Text>
-          <Text as="p">
-            <strong>With a camera</strong>, I shoot{" "}
+            and I shoot{" "}
             <NextLink href="/photography" passHref legacyBehavior>
-              <Link>street and nature photography</Link>
+              <Link>street photography</Link>
             </NextLink>{" "}
-            around Edinburgh and on my travels.
+            around Edinburgh.
           </Text>
         </Box>
       </Box>
@@ -149,6 +151,10 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
           GitHub
         </Link>
       </Flex>
+      <Text as="p" sx={{ mt: 18, fontSize: 1, color: "muted" }}>
+        I'm looking for what's next in 2027. If you're building something early,
+        I'd like to hear about it.
+      </Text>
 
       <Box as="section" sx={{ mt: [56, 72] }}>
         <Flex

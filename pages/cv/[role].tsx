@@ -83,15 +83,18 @@ const roles = [
     ),
   },
   {
-    id: "mystery-stealth-start-up",
-    companyName: "A Stealth Start Up",
-    roleTitle: "I do the tech stuff",
-    dates: "2025 onwards",
+    id: "hutora",
+    companyName: "Hutora",
+    roleTitle: "CTO",
+    dates: "2025 to 2026",
     summary: (
       <>
-        Coming soon! If you're interested in working with me, and joining a
-        really early-stage start up in the HR space, I am hiring. If you're
-        interested, please reach out by email at{" "}
+        Hutora was an early-stage HR tech start-up. As CTO I wrote the first
+        code and built the product, and spent as much time with customers as
+        with the codebase: running discovery, selling, deploying alongside
+        clients, and deciding what we built next. We ran out of runway in 2026.
+        If you're building something early and want someone who has done that
+        whole loop, email me at{" "}
         <Link href="mailto:hello@chrishutchinson.me">
           hello@chrishutchinson.me
         </Link>
