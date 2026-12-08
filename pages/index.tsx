@@ -35,7 +35,7 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
           textWrap: "balance",
         }}
       >
-        Engineer, from customer calls to production code.
+        Engineer and product builder.
       </Text>
 
       <Box
