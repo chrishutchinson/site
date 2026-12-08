@@ -35,7 +35,7 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
           textWrap: "balance",
         }}
       >
-        Engineer in Edinburgh.
+        Engineer, from customer calls to production code.
       </Text>
 
       <Box
@@ -88,12 +88,12 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
               <Link>Learnerbly</Link>
             </NextLink>
             , looking after testing, infrastructure, security and the data
-            platform, and technical lead on Hackney Council's social care system
-            at{" "}
+            platform, and tech lead for the Hackney Council account at{" "}
             <NextLink href="/cv/made-tech" passHref legacyBehavior>
               <Link>Made Tech</Link>
             </NextLink>
-            .
+            , covering social housing, document management and their data
+            platform.
           </Text>
         </Box>
         <Box>
@@ -110,16 +110,12 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
           </Text>
           <Text as="p">
             <strong>Outside work</strong> I'm building{" "}
-            <Link href="/pal">Pal</Link> and the apps that live in it. I've also
-            made a{" "}
+            <Link href="/pal">Pal</Link>, a home for my agent-built apps, and a
+            few Raspberry Pi electronics projects, like a{" "}
             <Link href={externalLinks.raspberryPiTrainDepartureScreenArticle}>
               tiny train departure board
-            </Link>{" "}
-            and{" "}
-            <Link href={externalLinks.christmasTreePainterLightsRepo}>
-              an app for painting Christmas tree lights
             </Link>
-            , and I shoot{" "}
+            . I also shoot{" "}
             <NextLink href="/photography" passHref legacyBehavior>
               <Link>street photography</Link>
             </NextLink>{" "}

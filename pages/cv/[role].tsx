@@ -56,10 +56,9 @@ const roles = [
     summary: (
       <>
         <Link href={externalLinks.madeTech}>Made Tech</Link> is a consultancy
-        focused on public sector digital transformation. I was the Technical
-        Lead for the Hackney Council account, working across a number of
-        projects including their social care system, document management, and
-        data platform.
+        focused on public sector digital transformation. I was the technical
+        lead for the Hackney Council account, covering social housing, document
+        management and their data platform.
       </>
     ),
   },

@@ -22,7 +22,6 @@ const nav = [
 ];
 
 const footerLinks = [
-  { href: "/pal", label: "Pal" },
   { href: externalLinks.github, label: "GitHub" },
   { href: externalLinks.linkedin, label: "LinkedIn" },
   { href: externalLinks.substack, label: "Substack" },
@@ -174,7 +173,7 @@ export const Page: React.FC<
               ),
             )}
           </Flex>
-          <Box>Chris Hutchinson, Edinburgh. {new Date().getFullYear()}</Box>
+          <Box>Chris Hutchinson, {new Date().getFullYear()}</Box>
         </Flex>
       </Flex>
     </>
