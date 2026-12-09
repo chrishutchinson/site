@@ -29,7 +29,7 @@ const Home: React.FC<{ content: Content }> = ({ content }) => {
       <Text
         as="p"
         sx={{
-          mt: "14px",
+          mt: "8px",
           fontSize: 4,
           color: "muted",
           textWrap: "balance",
