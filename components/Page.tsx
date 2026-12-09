@@ -5,15 +5,33 @@ import { PropsWithChildren } from "react";
 import { Box, Flex, Link } from "theme-ui";
 import { externalLinks } from "../data/links";
 
+const SITE_NAME = "Chris Hutchinson";
+const PRODUCTION_ORIGIN = "https://www.chrishutchinson.me";
+
+// Share images need absolute URLs. Vercel previews point at themselves, so
+// their share cards can be checked before anything goes live.
+const origin =
+  process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" &&
+  process.env.NEXT_PUBLIC_VERCEL_URL
+    ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
+    : PRODUCTION_ORIGIN;
+
+export type ShareImage = { url: string; alt: string };
+
 const metadata = {
-  url: (path = "/") => `https://www.chrishutchinson.me${path}`,
-  title: (i) => `${i ? `${i} • ` : ""}Chris Hutchinson`,
+  url: (path = "/") => `${PRODUCTION_ORIGIN}${path}`,
+  title: (i?: string) => `${i ? `${i} • ` : ""}${SITE_NAME}`,
   description: (text?: string) =>
     text
       ? text
-      : "Chris Hutchinson is an Edinburgh-based engineer and casual photographer.",
-  image: () => "/share-image.png",
+      : "Chris Hutchinson is an engineer and product builder in Edinburgh.",
+  image: {
+    url: "/share-image.png",
+    alt: "Chris Hutchinson, engineer and product builder",
+  } as ShareImage,
 };
+
+const absolute = (url: string) => (url.startsWith("http") ? url : origin + url);
 
 const nav = [
   { href: "/about", label: "About" },
@@ -37,9 +55,23 @@ export const Page: React.FC<
     description?: string;
     /** The home page introduces itself, so it hides the header. */
     bare?: boolean;
+    /** "article" for writing; everything else is a page of the website. */
+    type?: "website" | "article";
+    publishedAt?: string;
+    image?: ShareImage;
   }>
-> = ({ title, description, bare = false, children }) => {
+> = ({
+  title,
+  description,
+  bare = false,
+  type = "website",
+  publishedAt,
+  image = metadata.image,
+  children,
+}) => {
   const router = useRouter();
+  const path = router.asPath.split(/[?#]/)[0];
+  const isNotFound = router.pathname === "/404";
 
   return (
     <>
@@ -50,17 +82,33 @@ export const Page: React.FC<
         />
         <title>{metadata.title(title)}</title>
         <meta name="description" content={metadata.description(description)} />
-        <meta property="og:url" content={metadata.url(router.asPath)} />
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content={metadata.title(title)} />
+        {isNotFound ? (
+          <meta name="robots" content="noindex" />
+        ) : (
+          <link rel="canonical" href={metadata.url(path)} />
+        )}
+        <meta property="og:site_name" content={SITE_NAME} />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:url" content={metadata.url(path)} />
+        <meta property="og:type" content={type} />
+        <meta property="og:title" content={title ?? SITE_NAME} />
         <meta
           property="og:description"
           content={metadata.description(description)}
         />
-        <meta property="og:image" content={metadata.image()} />
-        <meta property="twitter:card" content="summary"></meta>
-        <meta property="twitter:site" content="chrishutchinson"></meta>
-        <meta property="twitter:image" content={metadata.image()} />
+        <meta property="og:image" content={absolute(image.url)} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={image.alt} />
+        {type === "article" && publishedAt && (
+          <meta property="article:published_time" content={publishedAt} />
+        )}
+        {type === "article" && (
+          <meta property="article:author" content={SITE_NAME} />
+        )}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@chrishutchinson" />
+        <meta name="twitter:creator" content="@chrishutchinson" />
 
         <link
           rel="alternate"
@@ -81,6 +129,21 @@ export const Page: React.FC<
           href={metadata.url("/api/weeknotes/feed.xml")}
         />
       </Head>
+
+      <Link
+        href="#content"
+        sx={{
+          variant: "buttons.primary",
+          position: "absolute",
+          top: 12,
+          left: 12,
+          zIndex: 10,
+          transform: "translateY(-200%)",
+          ":focus": { transform: "none" },
+        }}
+      >
+        Skip to content
+      </Link>
 
       <Flex
         sx={{
@@ -112,7 +175,7 @@ export const Page: React.FC<
                 Chris Hutchinson
               </Link>
             </NextLink>
-            <Flex as="nav" sx={{ gap: [3, 20], fontSize: 2 }}>
+            <Flex as="nav" aria-label="Main" sx={{ gap: [3, 20], fontSize: 2 }}>
               {nav.map(({ href, label }) => (
                 <NextLink key={href} href={href} passHref legacyBehavior>
                   <Link
@@ -134,7 +197,10 @@ export const Page: React.FC<
 
         <Box
           as="main"
+          id="content"
+          tabIndex={-1}
           sx={{
+            ":focus": { outline: "none" },
             flex: 1,
             width: "100%",
             maxWidth: "column",

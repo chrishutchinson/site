@@ -63,14 +63,16 @@ export const PostList: FunctionComponent<{
               <Text className="title" sx={{ minWidth: 0 }}>
                 {row.title}
                 {row.external && (
-                  <Text
-                    as="span"
-                    sx={{ color: "muted" }}
-                    aria-label="(external)"
-                  >
-                    {" "}
-                    ↗
-                  </Text>
+                  <>
+                    <Text as="span" sx={{ color: "muted" }} aria-hidden="true">
+                      {" "}
+                      ↗
+                    </Text>
+                    <span className="visually-hidden">
+                      {" "}
+                      (opens in a new tab)
+                    </span>
+                  </>
                 )}
               </Text>
               <Text

@@ -17,6 +17,8 @@ const theme: Theme = {
     background: "#ffffff",
     muted: "#5d6177",
     line: "#e2e4ed",
+    // Link underlines: at least 3:1 against the page, so links stand out from text.
+    underline: "#868a9f",
     surface: "#f1f2f7",
     primary: "#437551",
     accent: "#437551",
@@ -32,6 +34,7 @@ const theme: Theme = {
         background: "#0f0f10",
         muted: "#a1a1a6",
         line: "#2a2a2c",
+        underline: "#6b6b70",
         surface: "#1c1c1e",
         primary: "#5DA271",
         accent: "#5DA271",
@@ -148,7 +151,21 @@ const theme: Theme = {
         outline: "2px solid",
         outlineColor: "accent",
         outlineOffset: "3px",
-        borderRadius: "6px",
+      },
+      // Text for screen readers only.
+      ".visually-hidden": {
+        position: "absolute",
+        width: "1px",
+        height: "1px",
+        padding: 0,
+        margin: "-1px",
+        overflow: "hidden",
+        clip: "rect(0 0 0 0)",
+        whiteSpace: "nowrap",
+        border: 0,
+      },
+      "@media (prefers-reduced-motion: reduce)": {
+        "*": { transition: "none !important" },
       },
       "::selection": {
         bg: "surface",
@@ -165,11 +182,11 @@ const theme: Theme = {
     },
     a: {
       color: "inherit",
-      textDecorationColor: (t) => t.colors?.line as string,
+      textDecorationColor: (t) => t.colors?.underline as string,
       textDecorationThickness: "1px",
       transition: "text-decoration-color .15s ease",
       ":hover": {
-        textDecorationColor: (t) => t.colors?.muted as string,
+        textDecorationColor: (t) => t.colors?.text as string,
       },
     },
     h1: {

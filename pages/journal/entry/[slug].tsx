@@ -1,6 +1,5 @@
 import { format } from "date-fns";
 import { GetStaticPaths, GetStaticProps } from "next";
-import Error from "next/error";
 import Head from "next/head";
 import { Box, Text } from "theme-ui";
 
@@ -37,10 +36,6 @@ const Entry: React.FC<
     );
   }
 
-  if (!document) {
-    return <Error statusCode={404} />;
-  }
-
   return (
     <>
       <Head>
@@ -75,6 +70,15 @@ const Entry: React.FC<
       <Page
         title={type === "post" ? document.headline : document.subheading}
         description={type === "post" ? document.subheading : document.headline}
+        type="article"
+        publishedAt={document.publishedAt}
+        image={{
+          url: `/api/og?${new URLSearchParams({
+            title: type === "post" ? document.headline : document.subheading,
+            date: document.publishedAt,
+          })}`,
+          alt: type === "post" ? document.headline : document.subheading,
+        }}
       >
         <PageTitle
           eyebrow={
@@ -111,10 +115,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     };
   } catch (e) {
     return {
-      props: {
-        type: null,
-        document: null,
-      },
+      notFound: true,
       revalidate: 1,
     };
   }

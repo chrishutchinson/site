@@ -1,5 +1,4 @@
 import { GetStaticPaths, GetStaticProps } from "next";
-import Error from "next/error";
 import NextLink from "next/link";
 import { Link, Text } from "theme-ui";
 import { Page } from "../../components/Page";
@@ -10,7 +9,7 @@ export default function RolePage({ roleId }: { roleId: string | null }) {
   const role = roles.find((r) => r.id === roleId);
 
   if (!role) {
-    return <Error statusCode={404} />;
+    return null;
   }
 
   return (

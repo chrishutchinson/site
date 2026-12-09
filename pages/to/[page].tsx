@@ -1,5 +1,4 @@
 import { GetServerSideProps } from "next";
-import Error from "next/error";
 
 type Page = {
   destination: string;
@@ -25,9 +24,8 @@ const pages: { [key: string]: Page } = {
   },
 };
 
-const GoTo = () => {
-  return <Error statusCode={404} />;
-};
+// Every known page redirects; anything else is a 404.
+const GoTo = () => null;
 
 export default GoTo;
 
@@ -39,7 +37,7 @@ export const getServerSideProps: GetServerSideProps<
 
   if (!page) {
     return {
-      props: {},
+      notFound: true,
     };
   }
 
