@@ -1,4 +1,3 @@
-import { dom } from "@fortawesome/fontawesome-svg-core";
 import Document, { Head, Html, Main, NextScript } from "next/document";
 import { InitializeColorMode } from "theme-ui";
 
@@ -49,13 +48,6 @@ export default class extends Document {
             name="theme-color"
             content="#0f0f10"
             media="(prefers-color-scheme: dark)"
-          />
-          <style
-            dangerouslySetInnerHTML={{
-              __html: `
-                ${dom.css()}
-              `,
-            }}
           />
         </Head>
 
