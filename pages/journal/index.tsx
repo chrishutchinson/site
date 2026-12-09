@@ -25,7 +25,7 @@ const byYear = (documents: Documents) => {
     years.set(year, [...(years.get(year) ?? []), item]);
   });
 
-  return Array.from(years.entries());
+  return Array.from(years.entries()).sort(([a], [b]) => b - a);
 };
 
 const Journal: React.FC<{ documents: Documents }> = ({ documents }) => {
