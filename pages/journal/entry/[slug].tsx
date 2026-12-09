@@ -1,9 +1,8 @@
 import { format } from "date-fns";
 import { GetStaticPaths, GetStaticProps } from "next";
 import Head from "next/head";
-import { Box, Text } from "theme-ui";
+import { Box } from "theme-ui";
 
-import { useRouter } from "next/router";
 import {
   getAllDocumentSlugs,
   getDocument,
@@ -24,18 +23,6 @@ const Entry: React.FC<
       document: Weeknote;
     }
 > = ({ type, document }) => {
-  const { isFallback } = useRouter();
-
-  if (isFallback) {
-    return (
-      <Page title="Loading">
-        <Text as="p" sx={{ color: "muted" }}>
-          Loading…
-        </Text>
-      </Page>
-    );
-  }
-
   return (
     <>
       <Head>
@@ -130,6 +117,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
         slug,
       },
     })),
-    fallback: true,
+    // New posts render on the server on first request, so an unknown slug is a
+    // 404 straight away rather than a loading page with a 200.
+    fallback: "blocking",
   };
 };
