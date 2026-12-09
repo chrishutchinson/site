@@ -1,69 +1,110 @@
 import { Theme } from "theme-ui";
 
+// The layout of the /pal page applied to the whole site: a white page, one
+// narrow centred column, Instrument Sans, quiet grey for secondary text, and
+// a pill for the one thing to do next, in the site's own green.
+
+const sans = `"Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`;
+const mono = `ui-monospace, SFMono-Regular, Menlo, monospace`;
+
 const theme: Theme = {
-  useColorSchemeMediaQuery: true,
-  useLocalStorage: false,
+  config: {
+    useColorSchemeMediaQuery: "system",
+    useLocalStorage: false,
+  },
   colors: {
-    text: "#111",
-    background: "#e9eee9",
-    primary: "#5DA271",
-    secondary: "#437551",
-    muted: "#437551",
-    highlight: "#5DA271",
-    gray: "#6c6c6c",
+    text: "#14162a",
+    background: "#ffffff",
+    muted: "#5d6177",
+    line: "#e2e4ed",
+    // Link underlines: at least 3:1 against the page, so links stand out from text.
+    underline: "#868a9f",
+    surface: "#f1f2f7",
+    primary: "#437551",
+    accent: "#437551",
+    cta: "#437551",
+    ctaText: "#ffffff",
+    // Older names some components still use.
     buff: "#ffffff",
-    accent: "#C84630",
-    subtle: "#3f3f3f",
-    hoverText: "#040404ff",
-    linkText: "#1d3ec2ff",
-    visitedLinkText: "rgba(130, 23, 172, 1)",
+    subtle: "#5d6177",
+    gray: "#5d6177",
     modes: {
       dark: {
-        text: "#FFF",
-        background: "#222",
-        muted: "#222",
-        buff: "#111",
-        subtle: "#ddd",
-        highlight: "#333",
-        hoverText: "#FFF",
-        linkText: "#a6b5f3ff",
-        visitedLinkText: "rgba(197, 148, 216, 1)",
+        text: "#ededee",
+        background: "#0f0f10",
+        muted: "#a1a1a6",
+        line: "#2a2a2c",
+        underline: "#6b6b70",
+        surface: "#1c1c1e",
+        primary: "#5DA271",
+        accent: "#5DA271",
+        cta: "#5DA271",
+        ctaText: "#0f0f10",
+        buff: "#0f0f10",
+        subtle: "#a1a1a6",
+        gray: "#a1a1a6",
       },
     },
   },
   fonts: {
-    body: `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif`,
-    heading: `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif`,
-    serifBody: `"Apple Garamond", "Baskerville", "Times New Roman", "Droid Serif", "Times","Source Serif Pro", serif`,
+    body: sans,
+    heading: sans,
+    monospace: mono,
   },
-  fontSizes: [12, 14, 16, 22, 28, 36, 42, 50, 72, 100],
+  fontSizes: [12, 13, 14, 15, 16, 20, 28, 40, 52],
   lineHeights: {
-    heading: 1.3,
-    body: 1.5,
-    article: 1.8,
+    heading: 1.25,
+    body: 1.6,
+    article: 1.7,
   },
   fontWeights: {
-    body: "normal",
+    body: 400,
+    medium: 500,
+    semibold: 600,
     heading: 700,
   },
+  sizes: {
+    column: 560,
+  },
   links: {
-    bold: {
-      fontWeight: 0,
-    },
     nav: {
-      fontWeight: 0,
+      color: "muted",
+      textDecoration: "none",
+      ":hover": { color: "text" },
+    },
+    plain: {
       color: "inherit",
       textDecoration: "none",
     },
-    blockUnderline: {
-      color: "text",
-      textDecoration: "none",
-      transition: "background 0.15s ease, color 0.15s ease",
-      borderBottom: "2px solid",
-    },
     navLink: {
-      color: "text",
+      color: "inherit",
       textDecoration: "none",
+    },
+  },
+  buttons: {
+    primary: {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "8px",
+      font: `600 14.5px/1 ${sans}`,
+      px: "20px",
+      py: "13px",
+      borderRadius: 999,
+      bg: "cta",
+      color: "ctaText",
+      textDecoration: "none",
+      cursor: "pointer",
+      ":hover": { filter: "brightness(1.08)" },
+    },
+    outline: {
+      variant: "buttons.primary",
+      bg: "transparent",
+      color: "text",
+      boxShadow: (t) => `inset 0 0 0 1px ${t.colors?.line}`,
+      ":hover": {
+        filter: "none",
+        boxShadow: (t) => `inset 0 0 0 1px ${t.colors?.muted}`,
+      },
     },
   },
   text: {
@@ -74,6 +115,7 @@ const theme: Theme = {
     },
     article: {
       fontFamily: "body",
+      fontSize: 4,
       lineHeight: "article",
       fontWeight: "body",
     },
@@ -81,40 +123,70 @@ const theme: Theme = {
       fontFamily: "heading",
       lineHeight: "heading",
       fontWeight: "heading",
+      letterSpacing: "-0.02em",
     },
     label: {
-      textTransform: "uppercase",
-      letterSpacing: "1px",
       fontSize: 1,
-      color: "subtle",
-      transition: "color 0.15s ease",
+      color: "muted",
     },
     blockquote: {
-      px: 3,
-      py: 1,
-      borderLeft: "2px dotted",
-      borderColor: "subtle",
+      display: "block",
+      pl: 3,
+      borderLeft: "2px solid",
+      borderColor: "line",
+      color: "muted",
     },
   },
   styles: {
     root: {
       fontFamily: "body",
-      fontWeight: 0,
+      fontSize: 3,
+      fontWeight: "body",
       lineHeight: "body",
-      transition: "background-color 0.15s ease",
-      textUnderlineOffset: 2,
+      color: "text",
+      bg: "background",
+      WebkitFontSmoothing: "antialiased",
+      textUnderlineOffset: "3px",
+      "*:focus-visible": {
+        outline: "2px solid",
+        outlineColor: "accent",
+        outlineOffset: "3px",
+      },
+      // Text for screen readers only.
+      ".visually-hidden": {
+        position: "absolute",
+        width: "1px",
+        height: "1px",
+        padding: 0,
+        margin: "-1px",
+        overflow: "hidden",
+        clip: "rect(0 0 0 0)",
+        whiteSpace: "nowrap",
+        border: 0,
+      },
+      "@media (prefers-reduced-motion: reduce)": {
+        "*": { transition: "none !important" },
+      },
+      "::selection": {
+        bg: "surface",
+      },
+      code: {
+        fontFamily: "monospace",
+        fontSize: "0.9em",
+      },
     },
     hr: {
       border: 0,
-      backgroundColor: "transparent",
-      height: "4px",
-      borderTop: "1px solid",
-      borderColor: "text",
+      height: "1px",
+      bg: "line",
     },
     a: {
-      color: "linkText",
-      ":visited": {
-        color: "visitedLinkText",
+      color: "inherit",
+      textDecorationColor: (t) => t.colors?.underline as string,
+      textDecorationThickness: "1px",
+      transition: "text-decoration-color .15s ease",
+      ":hover": {
+        textDecorationColor: (t) => t.colors?.text as string,
       },
     },
     h1: {

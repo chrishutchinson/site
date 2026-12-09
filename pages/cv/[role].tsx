@@ -1,43 +1,32 @@
 import { GetStaticPaths, GetStaticProps } from "next";
-import Error from "next/error";
-import { Flex, Heading, Link, Text } from "theme-ui";
-import { Container } from "../../components/Container";
+import NextLink from "next/link";
+import { Link, Text } from "theme-ui";
 import { Page } from "../../components/Page";
+import { PageTitle } from "../../components/PageTitle";
 import { externalLinks } from "../../data/links";
 
 export default function RolePage({ roleId }: { roleId: string | null }) {
   const role = roles.find((r) => r.id === roleId);
 
   if (!role) {
-    return <Error statusCode={404} />;
+    return null;
   }
 
   return (
-    <Page>
-      <Container
-        sx={{
-          py: 3,
-        }}
-      >
-        <Flex
-          sx={{
-            flexDirection: "column",
-            gap: 3,
-          }}
-        >
-          <Heading
-            as="h1"
-            sx={{
-              fontSize: [2, 3],
-            }}
-          >
-            {role.roleTitle} at {role.companyName}
-          </Heading>
-          <Text variant="label">{role.dates}</Text>
-
-          <Text variant="article">{role.summary}</Text>
-        </Flex>
-      </Container>
+    <Page title={role.companyName}>
+      <PageTitle
+        eyebrow={role.dates}
+        title={role.companyName}
+        intro={role.roleTitle}
+      />
+      <Text as="p" variant="article" sx={{ mt: 32 }}>
+        {role.summary}
+      </Text>
+      <Text as="p" sx={{ mt: 40, fontSize: 2 }}>
+        <NextLink href="/about" passHref legacyBehavior>
+          <Link variant="nav">← More about me</Link>
+        </NextLink>
+      </Text>
     </Page>
   );
 }
@@ -66,10 +55,9 @@ const roles = [
     summary: (
       <>
         <Link href={externalLinks.madeTech}>Made Tech</Link> is a consultancy
-        focused on public sector digital transformation. I was the Technical
-        Lead for the Hackney Council account, working across a number of
-        projects including their social care system, document management, and
-        data platform.
+        focused on public sector digital transformation. I was the technical
+        lead for the Hackney Council account, covering social housing, document
+        management and their data platform.
       </>
     ),
   },
@@ -93,19 +81,15 @@ const roles = [
     ),
   },
   {
-    id: "mystery-stealth-start-up",
-    companyName: "A Stealth Start Up",
-    roleTitle: "I do the tech stuff",
-    dates: "2025 onwards",
+    id: "hutora",
+    companyName: "Hutora",
+    roleTitle: "CTO",
+    dates: "2025 to 2026",
     summary: (
       <>
-        Coming soon! If you're interested in working with me, and joining a
-        really early-stage start up in the HR space, I am hiring. If you're
-        interested, please reach out by email at{" "}
-        <Link href="mailto:hello@chrishutchinson.me">
-          hello@chrishutchinson.me
-        </Link>
-        .
+        Hutora was an early-stage HR tech start-up. As CTO I led customer
+        development and built the product, so most weeks took in sales calls,
+        product decisions and a fair bit of code.
       </>
     ),
   },

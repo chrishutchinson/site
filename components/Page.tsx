@@ -2,54 +2,113 @@ import { useRouter } from "next/dist/client/router";
 import Head from "next/head";
 import NextLink from "next/link";
 import { PropsWithChildren } from "react";
-import { Box, Flex, Heading, Link, SxProp, Text } from "theme-ui";
+import { Box, Flex, Link } from "theme-ui";
 import { externalLinks } from "../data/links";
-import { Container } from "./Container";
+
+const SITE_NAME = "Chris Hutchinson";
+const PRODUCTION_ORIGIN = "https://www.chrishutchinson.me";
+
+// Share images need absolute URLs. Vercel previews point at themselves, so
+// their share cards can be checked before anything goes live.
+const origin =
+  process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" &&
+  process.env.NEXT_PUBLIC_VERCEL_URL
+    ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
+    : PRODUCTION_ORIGIN;
+
+export type ShareImage = { url: string; alt: string };
 
 const metadata = {
-  url: (path = "/") => `https://www.chrishutchinson.me${path}`,
-  title: (i) => `${i ? `${i} • ` : ""}Chris Hutchinson`,
+  url: (path = "/") => `${PRODUCTION_ORIGIN}${path}`,
+  title: (i?: string) => `${i ? `${i} • ` : ""}${SITE_NAME}`,
   description: (text?: string) =>
     text
       ? text
-      : "Chris Hutchinson is an Edinburgh-based engineer and casual photographer.",
-  image: () => "/share-image.png",
+      : "Chris Hutchinson is an engineer and product builder in Edinburgh.",
+  image: {
+    url: "/share-image.png",
+    alt: "Chris Hutchinson, engineer and product builder",
+  } as ShareImage,
 };
 
-const getActiveLinkStyles = (pathname: string, href: string): SxProp => {
-  return {
-    sx: {
-      textDecorationThickness: pathname === href ? "3px" : undefined,
-      textDecorationSkipInk: "none",
-    },
-  };
-};
+const absolute = (url: string) => (url.startsWith("http") ? url : origin + url);
+
+const nav = [
+  { href: "/about", label: "About" },
+  { href: "/journal", label: "Writing" },
+  { href: "/photography", label: "Photography" },
+];
+
+const footerLinks = [
+  { href: externalLinks.github, label: "GitHub" },
+  { href: externalLinks.linkedin, label: "LinkedIn" },
+  { href: externalLinks.substack, label: "Substack" },
+  { href: "/api/feed.xml", label: "RSS" },
+];
+
+const isActive = (pathname: string, href: string) =>
+  pathname === href || (href === "/journal" && pathname.startsWith("/journal"));
 
 export const Page: React.FC<
   PropsWithChildren<{
     title?: string;
     description?: string;
+    /** The home page introduces itself, so it hides the header. */
+    bare?: boolean;
+    /** "article" for writing; everything else is a page of the website. */
+    type?: "website" | "article";
+    publishedAt?: string;
+    image?: ShareImage;
   }>
-> = ({ title, description, children }) => {
+> = ({
+  title,
+  description,
+  bare = false,
+  type = "website",
+  publishedAt,
+  image = metadata.image,
+  children,
+}) => {
   const router = useRouter();
+  const path = router.asPath.split(/[?#]/)[0];
+  const isNotFound = router.pathname === "/404";
 
   return (
     <>
       <Head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
         <title>{metadata.title(title)}</title>
         <meta name="description" content={metadata.description(description)} />
-        <meta property="og:url" content={metadata.url(router.asPath)} />
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content={metadata.title(title)} />
+        {isNotFound ? (
+          <meta name="robots" content="noindex" />
+        ) : (
+          <link rel="canonical" href={metadata.url(path)} />
+        )}
+        <meta property="og:site_name" content={SITE_NAME} />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:url" content={metadata.url(path)} />
+        <meta property="og:type" content={type} />
+        <meta property="og:title" content={title ?? SITE_NAME} />
         <meta
           property="og:description"
           content={metadata.description(description)}
         />
-        <meta property="og:image" content={metadata.image()} />
-        <meta property="twitter:card" content="summary"></meta>
-        <meta property="twitter:site" content="chrishutchinson"></meta>
-        <meta property="twitter:image" content={metadata.image()} />
+        <meta property="og:image" content={absolute(image.url)} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={image.alt} />
+        {type === "article" && publishedAt && (
+          <meta property="article:published_time" content={publishedAt} />
+        )}
+        {type === "article" && (
+          <meta property="article:author" content={SITE_NAME} />
+        )}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@chrishutchinson" />
+        <meta name="twitter:creator" content="@chrishutchinson" />
 
         <link
           rel="alternate"
@@ -71,141 +130,118 @@ export const Page: React.FC<
         />
       </Head>
 
-      <Box
+      <Link
+        href="#content"
         sx={{
-          mt: [2, 4],
-          mx: [2, 4, 4, "auto"],
-          border: "1px dotted #333",
-          maxWidth: 768,
+          variant: "buttons.primary",
+          position: "absolute",
+          top: 12,
+          left: 12,
+          zIndex: 10,
+          transform: "translateY(-200%)",
+          ":focus": { transform: "none" },
         }}
-        as="header"
       >
-        <Container
-          sx={{
-            backgroundColor: "buff",
-          }}
-        >
+        Skip to content
+      </Link>
+
+      <Flex
+        sx={{
+          minHeight: "100vh",
+          flexDirection: "column",
+          pl: "max(20px, env(safe-area-inset-left, 0px))",
+          pr: "max(20px, env(safe-area-inset-right, 0px))",
+        }}
+      >
+        {!bare && (
           <Flex
+            as="header"
             sx={{
-              flexDirection: "column",
+              width: "100%",
+              maxWidth: "column",
+              mx: "auto",
+              pt: [24, 32],
+              justifyContent: "space-between",
+              alignItems: "baseline",
+              flexWrap: "wrap",
               gap: 2,
-              py: 3,
             }}
           >
             <NextLink href="/" passHref legacyBehavior>
-              <Link variant="navLink">
-                <Heading
-                  as="h1"
-                  sx={{
-                    fontSize: [4, 5],
-                  }}
-                >
-                  chrishutchinson.me
-                </Heading>
+              <Link
+                variant="plain"
+                sx={{ fontWeight: "heading", letterSpacing: "-0.02em" }}
+              >
+                Chris Hutchinson
               </Link>
             </NextLink>
-
-            <Flex
-              sx={{
-                flexDirection: "row",
-                gap: "2",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-              }}
-              as="nav"
-            >
-              <Flex
-                sx={{
-                  flexDirection: "row",
-                  gap: "2",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                }}
-              >
-                <NextLink href="/about" passHref legacyBehavior>
-                  <Link {...getActiveLinkStyles(router.pathname, "/about")}>
-                    about
-                  </Link>
-                </NextLink>
-                <NextLink href="/photography" passHref legacyBehavior>
+            <Flex as="nav" aria-label="Main" sx={{ gap: [3, 20], fontSize: 2 }}>
+              {nav.map(({ href, label }) => (
+                <NextLink key={href} href={href} passHref legacyBehavior>
                   <Link
-                    {...getActiveLinkStyles(router.pathname, "/photography")}
+                    variant="nav"
+                    aria-current={
+                      isActive(router.pathname, href) ? "page" : undefined
+                    }
+                    sx={{
+                      '&[aria-current="page"]': { color: "text" },
+                    }}
                   >
-                    photography
+                    {label}
                   </Link>
                 </NextLink>
-              </Flex>
-              <Flex
-                sx={{
-                  flexDirection: "row",
-                  gap: "2",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                }}
-              >
-                <NextLink href="/api/feed.xml" passHref legacyBehavior>
-                  <Link>rss</Link>
-                </NextLink>
-                <NextLink href={externalLinks.github} passHref legacyBehavior>
-                  <Link>github</Link>
-                </NextLink>
-                <NextLink href={externalLinks.linkedin} passHref legacyBehavior>
-                  <Link>linkedin</Link>
-                </NextLink>
-                <NextLink href={externalLinks.twitter} passHref legacyBehavior>
-                  <Link>X</Link>
-                </NextLink>
-                <NextLink href={externalLinks.substack} passHref legacyBehavior>
-                  <Link>substack</Link>
-                </NextLink>
-              </Flex>
+              ))}
             </Flex>
           </Flex>
-        </Container>
-      </Box>
+        )}
 
-      <Box
-        sx={{
-          mx: [2, 4, 4, "auto"],
-          borderLeft: "1px dotted #333",
-          borderRight: "1px dotted #333",
-          maxWidth: 768,
-        }}
-        role="main"
-      >
         <Box
+          as="main"
+          id="content"
+          tabIndex={-1}
           sx={{
-            backgroundColor: "buff",
+            ":focus": { outline: "none" },
+            flex: 1,
+            width: "100%",
+            maxWidth: "column",
+            mx: "auto",
+            pt: bare ? [32, 48] : [32, 40],
           }}
         >
           {children}
         </Box>
-      </Box>
 
-      <Box
-        sx={{
-          mb: [2, 4],
-          mx: [2, 4, 4, "auto"],
-          border: "1px dotted #333",
-          borderTop: "none",
-          maxWidth: 768,
-        }}
-        as="footer"
-      >
         <Flex
+          as="footer"
           sx={{
-            pt: 4,
-            pb: 3,
-            justifyContent: "flex-start",
-            backgroundColor: "buff",
+            width: "100%",
+            maxWidth: "column",
+            mx: "auto",
+            mt: [64, 96],
+            pb: 24,
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 2,
+            fontSize: 0,
+            color: "muted",
           }}
         >
-          <Container>
-            <Text>{new Date().getFullYear()} – Chris Hutchinson</Text>
-          </Container>
+          <Flex
+            as="nav"
+            aria-label="Elsewhere"
+            sx={{ gap: 3, flexWrap: "wrap", justifyContent: "center" }}
+          >
+            {(bare ? [...nav, ...footerLinks] : footerLinks).map(
+              ({ href, label }) => (
+                <NextLink key={href} href={href} passHref legacyBehavior>
+                  <Link variant="nav">{label}</Link>
+                </NextLink>
+              ),
+            )}
+          </Flex>
+          <Box>Chris Hutchinson, {new Date().getFullYear()}</Box>
         </Flex>
-      </Box>
+      </Flex>
     </>
   );
 };

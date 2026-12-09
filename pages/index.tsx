@@ -1,88 +1,174 @@
 import { GetStaticProps } from "next";
+import Image from "next/image";
 import NextLink from "next/link";
-import { Flex, Link } from "theme-ui";
+import { Box, Flex, Heading, Link, Text } from "theme-ui";
 import { ExternalPost, getAllDocuments, Post, Weeknote } from "../api/prismic";
-import { Container } from "../components/Container";
 import { Page } from "../components/Page";
-import { ExternalPostCard } from "../components/post-cards/ExternalPostCard";
-import { PostCard } from "../components/post-cards/PostCard";
-import { WeeknoteCard } from "../components/post-cards/WeeknoteCard";
+import { PostList } from "../components/post-cards/PostList";
+import { externalLinks } from "../data/links";
 
-const Home: React.FC<{
-  content: Array<
-    | {
-        type: "weeknote";
-        document: Weeknote;
-      }
-    | {
-        type: "post";
-        document: Post;
-      }
-    | {
-        type: "externalPost";
-        document: ExternalPost;
-      }
-  >;
-}> = ({ content }) => {
+type Content = Array<
+  | { type: "weeknote"; document: Weeknote }
+  | { type: "post"; document: Post }
+  | { type: "externalPost"; document: ExternalPost }
+>;
+
+const Home: React.FC<{ content: Content }> = ({ content }) => {
   return (
-    <>
-      <Page>
-        <Container
+    <Page bare>
+      <Heading
+        as="h1"
+        sx={{
+          fontSize: [7, 8],
+          letterSpacing: "-0.04em",
+          lineHeight: 1,
+        }}
+      >
+        Chris Hutchinson
+      </Heading>
+      <Text
+        as="p"
+        sx={{
+          mt: "8px",
+          fontSize: 4,
+          color: "muted",
+          textWrap: "balance",
+        }}
+      >
+        Engineer and product builder.
+      </Text>
+
+      <Box
+        sx={{
+          position: "relative",
+          mt: 32,
+          width: "min(360px, 100%)",
+          aspectRatio: "4 / 5",
+          // Rounded at the top only; the bottom fades out, so it has no edge to round.
+          borderRadius: "24px 24px 0 0",
+          overflow: "hidden",
+          maskImage: "linear-gradient(to bottom, #000 55%, transparent 96%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, #000 55%, transparent 96%)",
+        }}
+      >
+        <Image
+          src="/photography/DSCF5996.jpeg"
+          alt="Chris, photographing himself in an old mirror on a green stairwell"
+          fill
+          sizes="360px"
+          priority
+          style={{ objectFit: "cover", objectPosition: "38% 78%" }}
+        />
+      </Box>
+
+      <Box
+        sx={{
+          mt: 40,
+          display: "grid",
+          gridTemplateColumns: ["minmax(0, 1fr)", "repeat(2, minmax(0, 1fr))"],
+          gap: ["10px", "0 32px"],
+          "p + p": { mt: "10px" },
+          strong: { fontWeight: "semibold" },
+        }}
+      >
+        <Box>
+          <Text as="p">
+            <strong>Most recently</strong> I was CTO at{" "}
+            <NextLink href="/cv/hutora" passHref legacyBehavior>
+              <Link>Hutora</Link>
+            </NextLink>
+            , an HR tech start-up. I led customer development and built the
+            product, so most weeks took in sales calls, product decisions and a
+            fair bit of code.
+          </Text>
+          <Text as="p">
+            <strong>Before that</strong> I was head of technology at{" "}
+            <NextLink href="/cv/learnerbly" passHref legacyBehavior>
+              <Link>Learnerbly</Link>
+            </NextLink>
+            , looking after testing, infrastructure, security and the data
+            platform, and tech lead for the Hackney Council account at{" "}
+            <NextLink href="/cv/made-tech" passHref legacyBehavior>
+              <Link>Made Tech</Link>
+            </NextLink>
+            , covering social housing, document management and their data
+            platform.
+          </Text>
+        </Box>
+        <Box>
+          <Text as="p">
+            <strong>
+              At{" "}
+              <NextLink href="/cv/the-times" passHref legacyBehavior>
+                <Link>The Times</Link>
+              </NextLink>
+            </strong>{" "}
+            I started in the newsroom, building interactive and data-led stories
+            to deadline, and finished as principal engineer, leading the web and
+            mobile apps and the launch of Times Radio.
+          </Text>
+          <Text as="p">
+            <strong>Outside work</strong> I'm building{" "}
+            <Link href="/pal">Pal</Link>, a home for my agent-built apps, and a
+            few Raspberry Pi electronics projects, like a{" "}
+            <Link href={externalLinks.raspberryPiTrainDepartureScreenArticle}>
+              tiny train departure board
+            </Link>
+            . I also shoot{" "}
+            <NextLink href="/photography" passHref legacyBehavior>
+              <Link>street photography</Link>
+            </NextLink>{" "}
+            around Edinburgh.
+          </Text>
+        </Box>
+      </Box>
+
+      <Flex sx={{ mt: 32, gap: "10px", flexWrap: "wrap" }}>
+        <Link
+          href="mailto:hello@chrishutchinson.me"
+          sx={{ variant: "buttons.primary" }}
+        >
+          Email me
+        </Link>
+        <Link href={externalLinks.linkedin} sx={{ variant: "buttons.outline" }}>
+          LinkedIn
+        </Link>
+        <Link href={externalLinks.github} sx={{ variant: "buttons.outline" }}>
+          GitHub
+        </Link>
+      </Flex>
+
+      <Box as="section" sx={{ mt: [56, 72] }}>
+        <Flex
           sx={{
-            py: 3,
+            justifyContent: "space-between",
+            alignItems: "baseline",
+            mb: 2,
           }}
         >
-          <Flex
-            sx={{
-              flexDirection: "column",
-              gap: 4,
-            }}
+          <Heading
+            as="h2"
+            sx={{ fontSize: "15.5px", fontWeight: "semibold", lineHeight: 1.4 }}
           >
-            {content.map(({ type, document }) => {
-              if (type === "post") {
-                return <PostCard key={document.id} document={document} />;
-              }
-
-              if (type === "weeknote") {
-                return <WeeknoteCard key={document.id} document={document} />;
-              }
-
-              if (type === "externalPost") {
-                return (
-                  <ExternalPostCard key={document.id} document={document} />
-                );
-              }
-            })}
-
-            <Flex
-              sx={{
-                overflow: "visible",
-                width: [260, 300],
-                marginRight: [4, 5],
-                justifyContent: "flex-start",
-                alignItems: "center",
-                flexShrink: 0,
-                ":last-child": {
-                  width: [260 + 32, 300 + 64],
-                  paddingRight: [4, 5],
-                },
-              }}
-            >
-              <NextLink href="/journal" passHref legacyBehavior>
-                <Link>Read older entries...</Link>
-              </NextLink>
-            </Flex>
-          </Flex>
-        </Container>
-      </Page>
-    </>
+            Writing
+          </Heading>
+          <NextLink href="/journal" passHref legacyBehavior>
+            <Link variant="nav" sx={{ fontSize: 1 }}>
+              All writing
+            </Link>
+          </NextLink>
+        </Flex>
+        <PostList items={content} />
+      </Box>
+    </Page>
   );
 };
 
 export default Home;
 
 export const getStaticProps: GetStaticProps = async () => {
-  const content = await getAllDocuments();
+  const content = await getAllDocuments({ count: 5 });
 
   return {
     props: {

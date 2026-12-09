@@ -1,6 +1,8 @@
 {
-  "name": "Chris Hutchinson – Software engineer and Raspberry Pi tinkerer.",
+  "name": "Chris Hutchinson",
   "short_name": "Chris Hutchinson",
+  "description": "Chris Hutchinson is an engineer and product builder in Edinburgh.",
+  "start_url": "/",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -13,6 +15,7 @@
       "type": "image/png"
     }
   ],
+  "theme_color": "#ffffff",
   "background_color": "#ffffff",
   "display": "standalone"
 }

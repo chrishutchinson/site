@@ -2,8 +2,6 @@ import { Elements, HTMLSerializer } from "prismic-reactjs";
 import React from "react";
 import { Box, Link, Text } from "theme-ui";
 
-import { faExternalLinkAlt } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Image } from "../components/content-blocks/Image";
 import { linkResolver } from "./link-resolver";
 
@@ -20,17 +18,13 @@ export const htmlSerializer: HTMLSerializer<React.ReactNode> = (
         <Box
           key={key}
           sx={{
-            marginBottom: 3,
-            maxWidth: 800,
-            ":last-of-type": {
-              marginBottom: 0,
-            },
+            marginBottom: "1.1em",
           }}
         >
           <style jsx global>{`
             .inline-code {
-              font-family: monospace;
-              font-size: 16px;
+              font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+              font-size: 0.9em;
             }
           `}</style>
           <Text as="p" variant="article">
@@ -43,8 +37,8 @@ export const htmlSerializer: HTMLSerializer<React.ReactNode> = (
       return (
         <Box
           sx={{
-            marginTop: 3,
-            marginBottom: 3,
+            marginTop: 32,
+            marginBottom: 32,
           }}
         >
           <Image
@@ -70,13 +64,8 @@ export const htmlSerializer: HTMLSerializer<React.ReactNode> = (
         >
           {children}
           {isExternal && (
-            <Box
-              as="span"
-              sx={{
-                marginLeft: "0.5ch",
-              }}
-            >
-              <FontAwesomeIcon icon={faExternalLinkAlt} size="xs" />
+            <Box as="span" sx={{ color: "muted" }} aria-hidden="true">
+              {"\u00a0"}↗
             </Box>
           )}
         </Link>
@@ -88,9 +77,15 @@ export const htmlSerializer: HTMLSerializer<React.ReactNode> = (
           as="pre"
           variant="article"
           sx={{
-            marginBottom: 3,
+            marginBottom: "1.1em",
             width: "100%",
             overflow: "auto",
+            fontFamily: "monospace",
+            fontSize: 2,
+            lineHeight: 1.6,
+            bg: "surface",
+            borderRadius: 12,
+            p: 3,
           }}
         >
           {children}
@@ -103,8 +98,8 @@ export const htmlSerializer: HTMLSerializer<React.ReactNode> = (
           as="ul"
           key={key}
           sx={{
-            marginBottom: 3,
-            maxWidth: 800,
+            marginBottom: "1.1em",
+            pl: "1.25em",
           }}
         >
           {children}
@@ -122,7 +117,8 @@ export const htmlSerializer: HTMLSerializer<React.ReactNode> = (
         >
           <style jsx global>{`
             .inline-code {
-              font-family: monospace;
+              font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+              font-size: 0.9em;
             }
           `}</style>
           <Text as="span" variant="article">

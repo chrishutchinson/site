@@ -1,19 +1,17 @@
 import { format } from "date-fns";
 import { GetStaticPaths, GetStaticProps } from "next";
-import Error from "next/error";
 import Head from "next/head";
-import { Box, Flex, Heading, Text } from "theme-ui";
+import { Box } from "theme-ui";
 
-import { useRouter } from "next/router";
 import {
   getAllDocumentSlugs,
   getDocument,
   Post,
   Weeknote,
 } from "../../../api/prismic";
-import { Container } from "../../../components/Container";
 import { Content } from "../../../components/Content";
 import { Page } from "../../../components/Page";
+import { PageTitle } from "../../../components/PageTitle";
 
 const Entry: React.FC<
   | {
@@ -25,27 +23,11 @@ const Entry: React.FC<
       document: Weeknote;
     }
 > = ({ type, document }) => {
-  const { isFallback } = useRouter();
-
-  if (isFallback) {
-    return (
-      <Page title="Loading">
-        <Box
-          sx={{
-            paddingBottom: 5,
-          }}
-        >
-          <Container>
-            <Heading as="h1">Loading...</Heading>
-          </Container>
-        </Box>
-      </Page>
-    );
-  }
-
-  if (!document) {
-    return <Error statusCode={404} />;
-  }
+  // Weeknotes are titled by their subheading, which can be empty.
+  const title =
+    type === "post"
+      ? document.headline
+      : (document.subheading ?? document.headline);
 
   return (
     <>
@@ -55,7 +37,7 @@ const Entry: React.FC<
             "@context": "http://schema.org",
             "@type": "BlogPosting",
             url: `https://www.chrishutchinson.me/journal/entry/${document.slug}`,
-            headline: type === "post" ? document.headline : document.subheading,
+            headline: title,
             alternativeHeadline:
               type === "post" ? document.subheading : document.headline,
             dateCreated: document.publishedAt,
@@ -79,60 +61,31 @@ const Entry: React.FC<
       </Head>
 
       <Page
-        title={type === "post" ? document.headline : document.subheading}
+        title={title}
         description={type === "post" ? document.subheading : document.headline}
+        type="article"
+        publishedAt={document.publishedAt}
+        image={{
+          url: `/api/og?${new URLSearchParams({
+            title: title,
+            date: document.publishedAt,
+          })}`,
+          alt: title,
+        }}
       >
-        <Container
-          sx={{
-            py: 3,
-          }}
-        >
-          <Flex
-            sx={{
-              flexDirection: ["column", "row"],
-              alignItems: "flex-start",
-            }}
-          >
-            <Box
-              sx={{
-                width: "100%",
-              }}
-            >
-              <Box
-                sx={{
-                  maxWidth: 800,
-                }}
-              >
-                <Text as="time" variant="label" title={document.publishedAt}>
-                  {format(new Date(document.publishedAt), "MMMM do, yyyy")}
-                </Text>
-                <Heading
-                  as="h1"
-                  sx={{
-                    fontSize: [4, 5],
-                    marginBottom: 4,
-                  }}
-                >
-                  {type === "post" ? document.headline : document.subheading}
-                </Heading>
+        <PageTitle
+          eyebrow={
+            <time dateTime={document.publishedAt}>
+              {format(new Date(document.publishedAt), "d MMMM yyyy")}
+            </time>
+          }
+          title={title}
+          intro={type === "post" ? document.subheading : undefined}
+        />
 
-                {type === "post" && document.subheading && (
-                  <Heading
-                    as="h2"
-                    sx={{
-                      fontSize: [3, 4],
-                      marginBottom: 4,
-                    }}
-                  >
-                    {document.subheading}
-                  </Heading>
-                )}
-              </Box>
-
-              <Content body={document.body} />
-            </Box>
-          </Flex>
-        </Container>
+        <Box as="article" sx={{ mt: 40 }}>
+          <Content body={document.body} />
+        </Box>
       </Page>
     </>
   );
@@ -154,13 +107,16 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
       revalidate: 1,
     };
   } catch (e) {
-    return {
-      props: {
-        type: null,
-        document: null,
-      },
-      revalidate: 1,
-    };
+    if (e instanceof Error && e.message.startsWith("No post found")) {
+      return {
+        notFound: true,
+        revalidate: 1,
+      };
+    }
+
+    // Let other errors (such as a CMS outage) fail the regeneration, so the
+    // last good version of the page keeps being served.
+    throw e;
   }
 };
 
@@ -173,6 +129,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
         slug,
       },
     })),
-    fallback: true,
+    // New posts render on the server on first request, so an unknown slug is a
+    // 404 straight away rather than a loading page with a 200.
+    fallback: "blocking",
   };
 };
